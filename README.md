@@ -16,9 +16,6 @@ virtual internship (Learn to Upgrade, October 2025). Re-run and documented here
 in December 2026 so the workflow is reproducible and the outputs are checkable.
 It is a training exercise, documented properly, not independent research.
 
-**Attribution.** Scaffold drafted with AI assistance as part of a self-directed
-learning project.
-
 ---
 
 ## Question
