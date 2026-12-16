@@ -4,12 +4,20 @@ Structure-based virtual screening of candidate antiviral compounds against the
 SARS-CoV-2 main protease (M<sup>pro</sup> / 3CL<sup>pro</sup>), covering ligand
 retrieval, drug-likeness filtering, molecular docking and interaction analysis.
 
+> **Status: template, no data.** The output files from the original internship
+> work could not be located, so this repository currently contains the intended
+> structure and method documentation only. No docking has been re-run and no
+> results are reported here. The affinity figure previously stated in this file
+> was from recollection rather than from a file, and has been removed pending a
+> re-run.
+
 **Origin.** Completed as part of a Computer-Aided Drug Design and Discovery
 virtual internship (Learn to Upgrade, October 2025). Re-run and documented here
 in December 2026 so the workflow is reproducible and the outputs are checkable.
 It is a training exercise, documented properly, not independent research.
 
-**Attribution.** The project structure and the initial analysis code were drafted with AI assistance. The data collection, cleaning decisions, analysis, interpretation and written report are my own.
+**Attribution.** Scaffold drafted with AI assistance as part of a self-directed
+learning project.
 
 ---
 
@@ -58,8 +66,7 @@ it uses.
 
 ## Results
 
-Binding affinities of the top-ranked compounds fell in the range **−7.5 to
-−8.5 kcal/mol**.
+No results yet — see Status above. The table below is the intended format.
 
 | CID | Compound | Affinity (kcal/mol) | MW | LogP | HBD | HBA | Lipinski violations | Key contacts |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
