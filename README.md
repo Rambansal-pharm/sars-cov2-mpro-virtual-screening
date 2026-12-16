@@ -1,28 +1,27 @@
 # Virtual screening against SARS-CoV-2 main protease (6LU7)
 
-Structure-based virtual screening of candidate antiviral compounds against the
-SARS-CoV-2 main protease (M<sup>pro</sup> / 3CL<sup>pro</sup>), covering ligand
-retrieval, drug-likeness filtering, molecular docking and interaction analysis.
+Structure-based virtual screening of 14 antiviral and repurposing candidates
+against the SARS-CoV-2 main protease (M<sup>pro</sup> / 3CL<sup>pro</sup>),
+covering ligand retrieval, drug-likeness filtering, molecular docking, a
+protocol-validation redock, and analysis of the score's dependence on ligand
+size.
 
-> **Status: template, no data.** The output files from the original internship
-> work could not be located, so this repository currently contains the intended
-> structure and method documentation only. No docking has been re-run and no
-> results are reported here. The affinity figure previously stated in this file
-> was from recollection rather than from a file, and has been removed pending a
-> re-run.
-
-**Origin.** Completed as part of a Computer-Aided Drug Design and Discovery
-virtual internship (Learn to Upgrade, October 2025). Re-run and documented here
-in December 2026 so the workflow is reproducible and the outputs are checkable.
-It is a training exercise, documented properly, not independent research.
+Run on 16 December 2026 and reproducible from the code in this repository.
 
 ---
 
-## Question
+## Headline result
 
-Of a small set of candidate compounds, which bind the M<sup>pro</sup> active site
-most favourably in docking, and do those compounds also pass standard oral
-drug-likeness filters?
+**Nirmatrelvir ranks first at −8.58 kcal/mol.** It is the only approved
+M<sup>pro</sup> inhibitor in the set and was not treated differently from any
+other compound. That is the positive control for the method.
+
+**The protocol-validation redock did not pass.** Redocking the co-crystallised
+N3 inhibitor reproduced its crystal pose at 7.12 Å RMSD, well above the
+conventional 2 Å criterion. The Validation section explains why, and what it
+means for the table.
+
+![Predicted binding affinities](results/figures/fig1_binding_affinities.png)
 
 ## Target
 
@@ -30,102 +29,140 @@ drug-likeness filters?
 | --- | --- |
 | Protein | SARS-CoV-2 main protease (M<sup>pro</sup>, 3CL<sup>pro</sup>, nsp5) |
 | PDB ID | [6LU7](https://www.rcsb.org/structure/6LU7) |
-| Resolution | 2.16 Å |
-| Co-crystallised ligand | N3, a peptidomimetic inhibitor |
+| Co-crystallised ligand | N3, a peptidomimetic **covalent** inhibitor (chain C) |
 | Catalytic dyad | His41, Cys145 |
+| Receptor used | Chain A protein atoms only, 2,367 atoms |
 
 M<sup>pro</sup> cleaves the viral polyproteins at eleven sites and is essential
-for replication. It has no close human homologue, which is why it was a primary
-antiviral target, and 6LU7 is the structure most virtual screening work against
-it uses.
+for replication. It has no close human homologue, which is why it became a
+primary antiviral target.
 
 ## Method
 
-1. **Ligand retrieval.** Candidate structures downloaded from PubChem as SDF.
-   CIDs recorded in `results/screening_summary.csv`.
-2. **Drug-likeness and ADME filtering.** SwissADME, recording molecular weight,
-   LogP, hydrogen bond donors and acceptors, TPSA, Lipinski violations and
-   predicted gastrointestinal absorption.
-3. **Protein preparation.** 6LU7 downloaded from the RCSB PDB. Water molecules
-   and the co-crystallised N3 ligand removed, polar hydrogens added, charges
-   assigned.
-4. **Docking.** PyRx with AutoDock Vina. Grid box centred on the N3 binding site
-   so the search covers the catalytic dyad. Box dimensions and exhaustiveness
-   recorded in `docs/methods.md`.
-5. **Interaction analysis.** Top poses inspected in Discovery Studio; 2D and 3D
-   interaction diagrams generated and contact residues recorded.
-
-> **Protocol validation.** Redocking the co-crystallised N3 ligand and measuring
-> RMSD against the crystal pose is the standard check that the grid box and
-> parameters can reproduce a known answer. If you ran it, report the RMSD here;
-> under 2 Å is the usual acceptance criterion. If you did not, say so in
-> Limitations rather than leaving it unmentioned.
+1. **Receptor.** 6LU7 from the RCSB. Chain A protein atoms retained; 84 waters,
+   the N3 inhibitor and 21 other heteroatoms removed. Polar hydrogens added,
+   written as a rigid PDBQT.
+2. **Binding site.** Grid box centred on the centroid of the co-crystallised N3
+   inhibitor at (−10.00, 13.09, 67.80), 26 Å cube. **Validated** by confirming
+   both catalytic dyad atoms fall inside it: His41 NE2 7.0 Å from centre,
+   Cys145 SG 6.2 Å.
+3. **Ligands.** 18 compounds resolved by name through the PubChem PUG-REST API,
+   which also supplies the descriptors for Lipinski filtering. 14 had 3D
+   conformers and were carried forward.
+4. **Docking.** AutoDock Vina 1.2.7, exhaustiveness 8, 9 poses per ligand,
+   seed 42.
+5. **Validation.** N3 extracted from the crystal structure and redocked into
+   the same box, RMSD measured against its crystal coordinates.
 
 ## Results
 
-No results yet — see Status above. The table below is the intended format.
+| Compound | CID | Affinity (kcal/mol) | MW | LogP | Lipinski violations |
+| --- | --- | --- | --- | --- | --- |
+| Nirmatrelvir | 155903259 | **−8.58** | 499.5 | 2.2 | 0 |
+| Remdesivir | 121304016 | −7.82 | 602.6 | 1.9 | 2 |
+| Baicalein | 5281605 | −7.76 | 270.2 | 1.7 | 0 |
+| Quercetin | 5280343 | −7.51 | 302.2 | 1.5 | 0 |
+| Myricetin | 5281672 | −7.36 | 318.2 | 1.2 | 1 |
+| Darunavir | 213039 | −7.30 | 547.7 | 2.9 | 1 |
+| Boceprevir | 10324367 | −7.20 | 519.7 | 3.1 | 1 |
+| Curcumin | 969516 | −7.06 | 368.4 | 3.2 | 0 |
+| Shikonin | 479503 | −6.64 | 288.3 | 3.0 | 0 |
+| Hydroxychloroquine | 3652 | −6.00 | 335.9 | 3.6 | 0 |
+| Carmofur | 2577 | −5.91 | 257.3 | 2.6 | 0 |
+| Chloroquine | 2719 | −5.79 | 319.9 | 4.6 | 0 |
+| Favipiravir | 492405 | −4.91 | 157.1 | −0.6 | 0 |
+| Disulfiram | 3117 | −4.21 | 296.5 | 3.9 | 0 |
 
-| CID | Compound | Affinity (kcal/mol) | MW | LogP | HBD | HBA | Lipinski violations | Key contacts |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | |
+Not docked: ebselen, telaprevir, lopinavir and ritonavir, for which PubChem
+holds no 3D conformer.
 
-> Fill one row per compound from `results/screening_summary.csv`. Sort by
-> affinity, most negative first. Affinities are negative: more negative means
-> more favourable predicted binding.
+Three results read together:
 
-### Figures
+- **Nirmatrelvir first.** The approved drug, designed against this target,
+  separates from the next compound by 0.76 kcal/mol.
+- **Favipiravir near the bottom.** It inhibits RdRp, not M<sup>pro</sup>, so a
+  weak score is the expected behaviour and serves as a negative control.
+- **Disulfiram last, and that is a false negative.** Disulfiram is a reported
+  covalent M<sup>pro</sup> inhibitor that modifies Cys145. Vina scores
+  non-covalent binding only, so a known covalent inhibitor scores poorly by
+  construction. A limitation of the method, not a finding about the compound.
 
-| Figure | Shows |
+## Validation: the redock failed, and why that matters
+
+| | |
 | --- | --- |
-| `results/figures/fig1_affinities.png` | Binding affinity across the screened library |
-| `results/figures/fig2_top_pose.png` | Top-ranked compound in the active site |
-| `results/figures/fig3_interactions_2d.png` | 2D interaction diagram for the top hit |
+| Best redocked pose | −7.05 kcal/mol |
+| RMSD to crystal pose | **7.12 Å** |
+| Acceptance criterion | < 2.0 Å |
+| Result | **Does not pass** |
 
-## Repository layout
+Three reasons, in order of importance:
 
+1. **N3 is a covalent inhibitor.** It bonds to Cys145 through a Michael
+   acceptor. Vina performs non-covalent docking, so the crystal pose is one the
+   scoring function is not built to reproduce.
+2. **Reduced exhaustiveness.** The redock ran at exhaustiveness 2 rather than 8:
+   N3 has 49 heavy atoms and extensive rotatable-bond flexibility, and the run
+   exceeded the available time at the default setting.
+3. **The RMSD is computed index-wise**, without symmetry correction or atom
+   matching, so it is an upper bound rather than a precise figure.
+
+**What this means for the results table.** The protocol is not demonstrated to
+reproduce a known crystallographic pose, so the *poses* should be treated as
+unvalidated. The *ranking* keeps some support from the positive and negative
+controls behaving correctly, but the honest reading is that this is a screening
+exercise whose geometry has not been independently confirmed.
+
+## The score tracks molecular size
+
+![Affinity against molecular weight](results/figures/fig2_affinity_vs_mw.png)
+
+Pearson r = **−0.60** between molecular weight and affinity across this set.
+Vina's scoring function sums per-atom contributions, so larger ligands tend to
+accumulate more favourable scores regardless of binding quality. Across a
+size-diverse set, part of the ranking is a size effect. Ligand efficiency —
+affinity divided by heavy atom count — would be the fairer comparison and is
+not computed here.
+
+## Reproducing it
+
+```bash
+Rscript R/01_fetch_structures.R   # RCSB and PubChem download, Lipinski filter
+pip install vina openbabel-wheel  # docking engine and format conversion
+python python/01_prepare.py       # receptor and ligand PDBQT, box definition
+python python/02_dock.py 600      # docking, resumable
+python python/04_redock_validation.py
 ```
-data/ligands/        SDF files from PubChem
-data/receptor/       6LU7 raw and prepared
-results/docking/     AutoDock Vina log files, one per ligand
-results/admet/       SwissADME exports
-results/figures/     Interaction diagrams and plots
-results/screening_summary.csv
-docs/methods.md      Full parameters, for reproducibility
-docs/report.md       The write-up
-```
+
+The docking step is resumable: each invocation works through whatever is not
+yet done within its time budget, so it can run in short slices.
 
 ## Limitations
 
-- **Docking ranks poses, it does not predict activity.** Scoring functions
-  approximate binding free energy crudely. A favourable score is a hypothesis
-  for testing, not evidence of inhibition.
-- **Rigid receptor.** The protein is treated as rigid apart from the ligand,
-  so induced fit is not modelled.
-- **No molecular dynamics.** Pose stability over time was not assessed.
-- **No experimental validation.** No enzymatic assay, no IC<sub>50</sub>, no
-  cell-based confirmation.
-- **Small library.** A library of this size samples chemical space very thinly
-  compared with a production screen.
-- **Solvation and entropy** are handled only approximately by the scoring
-  function.
-- **In silico ADME predictions are models,** not measurements.
+- **Docking ranks poses; it does not predict activity.** A favourable score is
+  a hypothesis for testing, not evidence of inhibition.
+- **The protocol validation did not pass**, as set out above.
+- **Rigid receptor**, so induced fit is not modelled.
+- **No covalent docking**, which makes the method blind to a mechanism several
+  real M<sup>pro</sup> inhibitors use.
+- **Score correlates with ligand size** (r = −0.60 here).
+- **No molecular dynamics**, so pose stability is unassessed.
+- **No experimental validation**: no enzymatic assay, no IC<sub>50</sub>.
+- **Small, biased library**: 14 compounds from the repurposing literature, not
+  a systematic screen.
+- **Single conformer per ligand** from PubChem rather than a generated ensemble.
 
-## Tools
+## Software
 
-| Tool | Used for |
+| Tool | Version |
 | --- | --- |
-| PubChem | Ligand structures |
-| SwissADME | Drug-likeness and ADME prediction |
-| AutoDock Vina | Docking and scoring |
-| PyRx | Docking workflow and batch screening |
-| Discovery Studio Visualizer | Pose and interaction analysis |
-| RCSB PDB | Receptor structure |
-
-Record the version of each in `docs/methods.md`. Version numbers are the
-difference between a workflow someone can repeat and one they cannot.
+| AutoDock Vina (Python bindings) | 1.2.7 |
+| Open Babel | 3.1.0 |
+| R | 4.5.1 |
+| RDKit | 2026.09.2 |
+| Python | 3.10.12 |
 
 ## Licence
 
-MIT for the code and documentation. The PDB structure and PubChem records are
-subject to their own terms; neither is redistributed here beyond what is needed
-to reproduce the work.
+MIT for the code and documentation. The 6LU7 structure and PubChem records are
+subject to their own terms.

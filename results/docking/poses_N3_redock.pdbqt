@@ -1,0 +1,354 @@
+MODEL 1
+REMARK VINA RESULT:    -7.054      0.000      0.000
+REMARK INTER + INTRA:         -18.363
+REMARK INTER:                 -14.477
+REMARK INTRA:                  -3.886
+REMARK UNBOUND:                -3.886
+REMARK  Name = /sessions/rcw-01augmx69crgvgfvxpsiwqit/dockwork/n3_crystal.pdb
+REMARK  18 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CA_6  and  C_7
+REMARK    2  A    between atoms: N_9  and  CA_10
+REMARK    3  A    between atoms: CA_10  and  C_11
+REMARK    4  A    between atoms: N_14  and  CA_15
+REMARK    5  A    between atoms: CA_15  and  C_16
+REMARK    6  A    between atoms: CA_15  and  CB_18
+REMARK    7  A    between atoms: N_21  and  CA_22
+REMARK    8  A    between atoms: CA_22  and  C_23
+REMARK    9  A    between atoms: CA_22  and  CB_25
+REMARK   10  A    between atoms: CB_25  and  CG_26
+REMARK   11  A    between atoms: CA_29  and  C20_30
+REMARK   12  A    between atoms: CA_29  and  C25_33
+REMARK   13  A    between atoms: CA_29  and  N_40
+REMARK   14  A    between atoms: C21_31  and  C_32
+REMARK   15  A    between atoms: C_32  and  O_43
+REMARK   16  A    between atoms: C25_33  and  C26_34
+REMARK   17  A    between atoms: C_42  and  O_43
+REMARK   18  A    between atoms: C_42  and  C6_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU C   4      -5.992  14.078  69.237  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   LEU C   4      -7.067  13.210  68.573  0.00  0.00    +0.000 C 
+ATOM      3  O   LEU C   4      -7.441  12.208  69.193  0.00  0.00    +0.000 OA
+ATOM      4  N   PJE C   5      -7.884  13.018  67.433  0.00  0.00    +0.000 NA
+BRANCH   4   5
+ATOM      5  CA  PJE C   5      -8.819  12.113  66.879  0.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C20 PJE C   5      -8.031  10.979  66.223  0.00  0.00    +0.000 C 
+ATOM      7  C21 PJE C   5      -8.094   9.764  66.725  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  C   PJE C   5      -8.918   9.455  67.978  0.00  0.00    +0.000 C 
+ATOM      9  O   PJE C   5      -8.348   8.954  68.976  0.00  0.00    +0.000 OA
+BRANCH   8  10
+ATOM     10  O   010 C   6     -10.321   9.466  68.337  0.00  0.00    +0.000 OA
+BRANCH  10  11
+ATOM     11  C   010 C   6     -10.528  10.455  69.350  0.00  0.00    +0.000 C 
+BRANCH  11  17
+ATOM     12  C1  010 C   6     -11.351   8.535  70.813  0.00  0.00    +0.000 A 
+ATOM     13  C2  010 C   6     -12.216   7.999  71.766  0.00  0.00    +0.000 A 
+ATOM     14  C3  010 C   6     -13.226   8.793  72.316  0.00  0.00    +0.000 A 
+ATOM     15  C4  010 C   6     -13.363  10.114  71.910  0.00  0.00    +0.000 A 
+ATOM     16  C5  010 C   6     -12.500  10.653  70.959  0.00  0.00    +0.000 A 
+ATOM     17  C6  010 C   6     -11.491   9.859  70.411  0.00  0.00    +0.000 A 
+ENDBRANCH  11  17
+ENDBRANCH  10  11
+ENDBRANCH   8  10
+ENDBRANCH   7   8
+ENDBRANCH   5   6
+BRANCH   5  18
+ATOM     18  C25 PJE C   5      -9.551  12.865  65.775  0.00  0.00    +0.000 C 
+BRANCH  18  19
+ATOM     19  C26 PJE C   5     -10.642  12.014  65.146  0.00  0.00    +0.000 C 
+ATOM     20  C27 PJE C   5     -10.745  12.269  63.681  0.00  0.00    +0.000 C 
+ATOM     21  C28 PJE C   5     -12.233  12.019  63.397  0.00  0.00    +0.000 C 
+ATOM     22  N6  PJE C   5     -12.932  12.313  64.666  0.00  0.00    +0.000 NA
+ATOM     23  C29 PJE C   5     -11.994  12.318  65.723  0.00  0.00    +0.000 C 
+ATOM     24  O8  PJE C   5     -12.223  12.511  66.853  0.00  0.00    +0.000 OA
+ENDBRANCH  18  19
+ENDBRANCH   5  18
+ENDBRANCH   4   5
+ENDBRANCH   1   2
+BRANCH   1  27
+ATOM     25  C   VAL C   3      -6.063  16.227  68.049  0.00  0.00    +0.000 C 
+ATOM     26  O   VAL C   3      -5.499  15.756  67.116  0.00  0.00    +0.000 OA
+ATOM     27  N   LEU C   4      -6.355  15.519  69.139  0.00  0.00    +0.000 NA
+BRANCH  25  28
+ATOM     28  CA  VAL C   3      -6.432  17.687  68.047  0.00  0.00    +0.000 C 
+BRANCH  28  29
+ATOM     29  CB  VAL C   3      -5.750  18.397  69.253  0.00  0.00    +0.000 C 
+ATOM     30  CG1 VAL C   3      -4.200  18.449  69.078  0.00  0.00    +0.000 C 
+ATOM     31  CG2 VAL C   3      -6.344  19.826  69.470  0.00  0.00    +0.000 C 
+ENDBRANCH  28  29
+BRANCH  28  34
+ATOM     32  C   ALA C   2      -8.697  17.944  66.976  0.00  0.00    +0.000 C 
+ATOM     33  O   ALA C   2      -8.194  17.935  65.919  0.00  0.00    +0.000 OA
+ATOM     34  N   VAL C   3      -7.887  17.824  68.163  0.00  0.00    +0.000 NA
+BRANCH  32  35
+ATOM     35  CA  ALA C   2     -10.245  18.092  67.106  0.00  0.00    +0.000 C 
+ATOM     36  CB  ALA C   2     -10.620  19.550  67.040  0.00  0.00    +0.000 C 
+BRANCH  35  39
+ATOM     37  C   02J C   1     -11.133  16.139  68.429  0.00  0.00    +0.000 C 
+ATOM     38  O   02J C   1     -11.167  15.487  67.443  0.00  0.00    +0.000 OA
+ATOM     39  N   ALA C   2     -10.667  17.526  68.376  0.00  0.00    +0.000 NA
+BRANCH  37  45
+ATOM     40  C4  02J C   1     -11.572  16.156  71.050  0.00  0.00    +0.000 A 
+ATOM     41  C5  02J C   1     -12.076  15.179  71.937  0.00  0.00    +0.000 A 
+ATOM     42  C6  02J C   1     -12.273  15.340  73.439  0.00  0.00    +0.000 C 
+ATOM     43  O1  02J C   1     -12.341  14.117  71.234  0.00  0.00    +0.000 OA
+ATOM     44  N   02J C   1     -12.060  14.296  69.964  0.00  0.00    +0.000 NA
+ATOM     45  CA  02J C   1     -11.581  15.527  69.765  0.00  0.00    +0.000 A 
+ENDBRANCH  37  45
+ENDBRANCH  35  39
+ENDBRANCH  32  35
+ENDBRANCH  28  34
+ENDBRANCH  25  28
+ENDBRANCH   1  27
+BRANCH   1  46
+ATOM     46  CB  LEU C   4      -5.806  13.704  70.709  0.00  0.00    +0.000 C 
+BRANCH  46  47
+ATOM     47  CG  LEU C   4      -4.391  13.281  71.091  0.00  0.00    +0.000 C 
+ATOM     48  CD1 LEU C   4      -3.424  14.445  70.958  0.00  0.00    +0.000 C 
+ATOM     49  CD2 LEU C   4      -4.361  12.718  72.500  0.00  0.00    +0.000 C 
+ENDBRANCH  46  47
+ENDBRANCH   1  46
+TORSDOF 18
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -6.680      2.050      7.360
+REMARK INTER + INTRA:         -17.596
+REMARK INTER:                 -12.918
+REMARK INTRA:                  -4.678
+REMARK UNBOUND:                -3.886
+REMARK  Name = /sessions/rcw-01augmx69crgvgfvxpsiwqit/dockwork/n3_crystal.pdb
+REMARK  18 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CA_6  and  C_7
+REMARK    2  A    between atoms: N_9  and  CA_10
+REMARK    3  A    between atoms: CA_10  and  C_11
+REMARK    4  A    between atoms: N_14  and  CA_15
+REMARK    5  A    between atoms: CA_15  and  C_16
+REMARK    6  A    between atoms: CA_15  and  CB_18
+REMARK    7  A    between atoms: N_21  and  CA_22
+REMARK    8  A    between atoms: CA_22  and  C_23
+REMARK    9  A    between atoms: CA_22  and  CB_25
+REMARK   10  A    between atoms: CB_25  and  CG_26
+REMARK   11  A    between atoms: CA_29  and  C20_30
+REMARK   12  A    between atoms: CA_29  and  C25_33
+REMARK   13  A    between atoms: CA_29  and  N_40
+REMARK   14  A    between atoms: C21_31  and  C_32
+REMARK   15  A    between atoms: C_32  and  O_43
+REMARK   16  A    between atoms: C25_33  and  C26_34
+REMARK   17  A    between atoms: C_42  and  O_43
+REMARK   18  A    between atoms: C_42  and  C6_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU C   4     -10.947   9.808  70.100  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   LEU C   4     -11.571  11.046  69.448  0.00  0.00    +0.000 C 
+ATOM      3  O   LEU C   4     -12.418  10.851  68.568  0.00  0.00    +0.000 OA
+ATOM      4  N   PJE C   5     -11.588  12.460  69.386  0.00  0.00    +0.000 NA
+BRANCH   4   5
+ATOM      5  CA  PJE C   5     -12.174  13.532  68.674  0.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C20 PJE C   5     -11.039  14.366  68.080  0.00  0.00    +0.000 C 
+ATOM      7  C21 PJE C   5     -10.804  14.323  66.786  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  C   PJE C   5     -11.623  13.429  65.851  0.00  0.00    +0.000 C 
+ATOM      9  O   PJE C   5     -12.583  13.925  65.215  0.00  0.00    +0.000 OA
+BRANCH   8  10
+ATOM     10  O   010 C   6     -11.690  12.014  65.550  0.00  0.00    +0.000 OA
+BRANCH  10  11
+ATOM     11  C   010 C   6     -10.438  11.412  65.890  0.00  0.00    +0.000 C 
+BRANCH  11  17
+ATOM     12  C1  010 C   6      -9.091   9.582  64.729  0.00  0.00    +0.000 A 
+ATOM     13  C2  010 C   6      -8.584   8.967  63.586  0.00  0.00    +0.000 A 
+ATOM     14  C3  010 C   6      -8.860   9.503  62.325  0.00  0.00    +0.000 A 
+ATOM     15  C4  010 C   6      -9.638  10.648  62.217  0.00  0.00    +0.000 A 
+ATOM     16  C5  010 C   6     -10.149  11.265  63.358  0.00  0.00    +0.000 A 
+ATOM     17  C6  010 C   6      -9.873  10.727  64.616  0.00  0.00    +0.000 A 
+ENDBRANCH  11  17
+ENDBRANCH  10  11
+ENDBRANCH   8  10
+ENDBRANCH   7   8
+ENDBRANCH   5   6
+BRANCH   5  18
+ATOM     18  C25 PJE C   5     -12.893  14.397  69.701  0.00  0.00    +0.000 C 
+BRANCH  18  19
+ATOM     19  C26 PJE C   5     -12.202  14.352  71.053  0.00  0.00    +0.000 C 
+ATOM     20  C27 PJE C   5     -13.147  13.929  72.126  0.00  0.00    +0.000 C 
+ATOM     21  C28 PJE C   5     -12.605  14.660  73.363  0.00  0.00    +0.000 C 
+ATOM     22  N6  PJE C   5     -11.922  15.863  72.843  0.00  0.00    +0.000 NA
+ATOM     23  C29 PJE C   5     -11.677  15.698  71.462  0.00  0.00    +0.000 C 
+ATOM     24  O8  PJE C   5     -11.148  16.463  70.754  0.00  0.00    +0.000 OA
+ENDBRANCH  18  19
+ENDBRANCH   5  18
+ENDBRANCH   4   5
+ENDBRANCH   1   2
+BRANCH   1  27
+ATOM     25  C   VAL C   3      -8.802   9.401  68.972  0.00  0.00    +0.000 C 
+ATOM     26  O   VAL C   3      -9.356   8.899  68.050  0.00  0.00    +0.000 OA
+ATOM     27  N   LEU C   4      -9.461   9.876  70.029  0.00  0.00    +0.000 NA
+BRANCH  25  28
+ATOM     28  CA  VAL C   3      -7.298   9.477  68.996  0.00  0.00    +0.000 C 
+BRANCH  28  29
+ATOM     29  CB  VAL C   3      -6.748   8.519  70.093  0.00  0.00    +0.000 C 
+ATOM     30  CG1 VAL C   3      -6.671   7.048  69.576  0.00  0.00    +0.000 C 
+ATOM     31  CG2 VAL C   3      -5.361   9.009  70.619  0.00  0.00    +0.000 C 
+ENDBRANCH  28  29
+BRANCH  28  34
+ATOM     32  C   ALA C   2      -6.573  11.761  68.223  0.00  0.00    +0.000 C 
+ATOM     33  O   ALA C   2      -6.651  11.406  67.111  0.00  0.00    +0.000 OA
+ATOM     34  N   VAL C   3      -6.883  10.850  69.298  0.00  0.00    +0.000 NA
+BRANCH  32  35
+ATOM     35  CA  ALA C   2      -6.128  13.221  68.551  0.00  0.00    +0.000 C 
+ATOM     36  CB  ALA C   2      -5.881  13.353  70.032  0.00  0.00    +0.000 C 
+BRANCH  35  39
+ATOM     37  C   02J C   1      -6.818  15.415  67.518  0.00  0.00    +0.000 C 
+ATOM     38  O   02J C   1      -5.681  15.697  67.359  0.00  0.00    +0.000 OA
+ATOM     39  N   ALA C   2      -7.178  14.137  68.137  0.00  0.00    +0.000 NA
+BRANCH  37  45
+ATOM     40  C4  02J C   1      -8.674  17.277  67.906  0.00  0.00    +0.000 A 
+ATOM     41  C5  02J C   1      -9.544  17.952  67.021  0.00  0.00    +0.000 A 
+ATOM     42  C6  02J C   1     -10.571  19.012  67.400  0.00  0.00    +0.000 C 
+ATOM     43  O1  02J C   1      -9.305  17.503  65.824  0.00  0.00    +0.000 OA
+ATOM     44  N   02J C   1      -8.360  16.591  65.830  0.00  0.00    +0.000 NA
+ATOM     45  CA  02J C   1      -7.917  16.392  67.074  0.00  0.00    +0.000 A 
+ENDBRANCH  37  45
+ENDBRANCH  35  39
+ENDBRANCH  32  35
+ENDBRANCH  28  34
+ENDBRANCH  25  28
+ENDBRANCH   1  27
+BRANCH   1  46
+ATOM     46  CB  LEU C   4     -11.375   9.674  71.562  0.00  0.00    +0.000 C 
+BRANCH  46  47
+ATOM     47  CG  LEU C   4     -12.234   8.452  71.872  0.00  0.00    +0.000 C 
+ATOM     48  CD1 LEU C   4     -13.710   8.812  71.865  0.00  0.00    +0.000 C 
+ATOM     49  CD2 LEU C   4     -11.951   7.332  70.886  0.00  0.00    +0.000 C 
+ENDBRANCH  46  47
+ENDBRANCH   1  46
+TORSDOF 18
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -6.596      4.093      8.478
+REMARK INTER + INTRA:         -17.423
+REMARK INTER:                 -14.528
+REMARK INTRA:                  -2.895
+REMARK UNBOUND:                -3.886
+REMARK  Name = /sessions/rcw-01augmx69crgvgfvxpsiwqit/dockwork/n3_crystal.pdb
+REMARK  18 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CA_6  and  C_7
+REMARK    2  A    between atoms: N_9  and  CA_10
+REMARK    3  A    between atoms: CA_10  and  C_11
+REMARK    4  A    between atoms: N_14  and  CA_15
+REMARK    5  A    between atoms: CA_15  and  C_16
+REMARK    6  A    between atoms: CA_15  and  CB_18
+REMARK    7  A    between atoms: N_21  and  CA_22
+REMARK    8  A    between atoms: CA_22  and  C_23
+REMARK    9  A    between atoms: CA_22  and  CB_25
+REMARK   10  A    between atoms: CB_25  and  CG_26
+REMARK   11  A    between atoms: CA_29  and  C20_30
+REMARK   12  A    between atoms: CA_29  and  C25_33
+REMARK   13  A    between atoms: CA_29  and  N_40
+REMARK   14  A    between atoms: C21_31  and  C_32
+REMARK   15  A    between atoms: C_32  and  O_43
+REMARK   16  A    between atoms: C25_33  and  C26_34
+REMARK   17  A    between atoms: C_42  and  O_43
+REMARK   18  A    between atoms: C_42  and  C6_49
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU C   4     -11.116   9.943  69.120  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   LEU C   4     -10.916  10.794  67.861  0.00  0.00    +0.000 C 
+ATOM      3  O   LEU C   4      -9.795  11.287  67.689  0.00  0.00    +0.000 OA
+ATOM      4  N   PJE C   5     -11.519  11.340  66.703  0.00  0.00    +0.000 NA
+BRANCH   4   5
+ATOM      5  CA  PJE C   5     -11.250  12.198  65.612  0.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C20 PJE C   5     -12.495  13.054  65.379  0.00  0.00    +0.000 C 
+ATOM      7  C21 PJE C   5     -12.630  14.197  66.018  0.00  0.00    +0.000 C 
+BRANCH   7   8
+ATOM      8  C   PJE C   5     -11.582  14.685  67.021  0.00  0.00    +0.000 C 
+ATOM      9  O   PJE C   5     -10.365  14.579  66.735  0.00  0.00    +0.000 OA
+BRANCH   8  10
+ATOM     10  O   010 C   6     -11.586  15.173  68.384  0.00  0.00    +0.000 OA
+BRANCH  10  11
+ATOM     11  C   010 C   6     -11.935  14.095  69.257  0.00  0.00    +0.000 C 
+BRANCH  11  17
+ATOM     12  C1  010 C   6     -13.785  14.831  70.851  0.00  0.00    +0.000 A 
+ATOM     13  C2  010 C   6     -14.224  15.378  72.056  0.00  0.00    +0.000 A 
+ATOM     14  C3  010 C   6     -13.294  15.799  73.010  0.00  0.00    +0.000 A 
+ATOM     15  C4  010 C   6     -11.936  15.672  72.753  0.00  0.00    +0.000 A 
+ATOM     16  C5  010 C   6     -11.493  15.125  71.551  0.00  0.00    +0.000 A 
+ATOM     17  C6  010 C   6     -12.423  14.703  70.599  0.00  0.00    +0.000 A 
+ENDBRANCH  11  17
+ENDBRANCH  10  11
+ENDBRANCH   8  10
+ENDBRANCH   7   8
+ENDBRANCH   5   6
+BRANCH   5  18
+ATOM     18  C25 PJE C   5     -11.069  11.306  64.391  0.00  0.00    +0.000 C 
+BRANCH  18  19
+ATOM     19  C26 PJE C   5      -9.602  11.000  64.134  0.00  0.00    +0.000 C 
+ATOM     20  C27 PJE C   5      -9.231  11.299  62.721  0.00  0.00    +0.000 C 
+ATOM     21  C28 PJE C   5      -8.119  10.278  62.439  0.00  0.00    +0.000 C 
+ATOM     22  N6  PJE C   5      -8.395   9.137  63.337  0.00  0.00    +0.000 NA
+ATOM     23  C29 PJE C   5      -9.283   9.549  64.354  0.00  0.00    +0.000 C 
+ATOM     24  O8  PJE C   5      -9.695   8.889  65.226  0.00  0.00    +0.000 OA
+ENDBRANCH  18  19
+ENDBRANCH   5  18
+ENDBRANCH   4   5
+ENDBRANCH   1   2
+BRANCH   1  27
+ATOM     25  C   VAL C   3      -9.824   7.892  69.521  0.00  0.00    +0.000 C 
+ATOM     26  O   VAL C   3     -10.780   7.220  69.309  0.00  0.00    +0.000 OA
+ATOM     27  N   LEU C   4      -9.860   9.223  69.466  0.00  0.00    +0.000 NA
+BRANCH  25  28
+ATOM     28  CA  VAL C   3      -8.522   7.245  69.915  0.00  0.00    +0.000 C 
+BRANCH  28  29
+ATOM     29  CB  VAL C   3      -8.370   5.888  69.167  0.00  0.00    +0.000 C 
+ATOM     30  CG1 VAL C   3      -7.826   6.095  67.719  0.00  0.00    +0.000 C 
+ATOM     31  CG2 VAL C   3      -7.468   4.901  69.975  0.00  0.00    +0.000 C 
+ENDBRANCH  28  29
+BRANCH  28  34
+ATOM     32  C   ALA C   2      -7.893   7.963  72.245  0.00  0.00    +0.000 C 
+ATOM     33  O   ALA C   2      -7.397   8.929  71.809  0.00  0.00    +0.000 OA
+ATOM     34  N   VAL C   3      -8.512   7.006  71.361  0.00  0.00    +0.000 NA
+BRANCH  32  35
+ATOM     35  CA  ALA C   2      -7.882   7.701  73.783  0.00  0.00    +0.000 C 
+ATOM     36  CB  ALA C   2      -9.250   7.250  74.228  0.00  0.00    +0.000 C 
+BRANCH  35  39
+ATOM     37  C   02J C   1      -6.261   8.991  75.219  0.00  0.00    +0.000 C 
+ATOM     38  O   02J C   1      -5.554   8.046  75.269  0.00  0.00    +0.000 OA
+ATOM     39  N   ALA C   2      -7.517   8.930  74.468  0.00  0.00    +0.000 NA
+BRANCH  37  45
+ATOM     40  C4  02J C   1      -5.733  10.478  77.358  0.00  0.00    +0.000 A 
+ATOM     41  C5  02J C   1      -5.346  11.829  77.506  0.00  0.00    +0.000 A 
+ATOM     42  C6  02J C   1      -5.076  12.551  78.819  0.00  0.00    +0.000 C 
+ATOM     43  O1  02J C   1      -5.264  12.341  76.313  0.00  0.00    +0.000 OA
+ATOM     44  N   02J C   1      -5.560  11.460  75.386  0.00  0.00    +0.000 NA
+ATOM     45  CA  02J C   1      -5.861  10.285  75.946  0.00  0.00    +0.000 A 
+ENDBRANCH  37  45
+ENDBRANCH  35  39
+ENDBRANCH  32  35
+ENDBRANCH  28  34
+ENDBRANCH  25  28
+ENDBRANCH   1  27
+BRANCH   1  46
+ATOM     46  CB  LEU C   4     -11.549  10.801  70.309  0.00  0.00    +0.000 C 
+BRANCH  46  47
+ATOM     47  CG  LEU C   4     -12.767  10.282  71.068  0.00  0.00    +0.000 C 
+ATOM     48  CD1 LEU C   4     -12.402   9.077  71.918  0.00  0.00    +0.000 C 
+ATOM     49  CD2 LEU C   4     -13.373  11.379  71.925  0.00  0.00    +0.000 C 
+ENDBRANCH  46  47
+ENDBRANCH   1  46
+TORSDOF 18
+ENDMDL

@@ -1,84 +1,77 @@
 # Methods
 
-Everything needed to repeat this exactly. Fill each bracket in from your own run.
-A workflow nobody can repeat is not a result.
+Exact parameters for the run of 16 December 2026.
 
-## Software versions
+## Software
 
-| Tool | Version | Notes |
+| Tool | Version | Role |
 | --- | --- | --- |
-| AutoDock Vina | | `vina --version` |
-| PyRx | | |
-| Discovery Studio Visualizer | | |
-| SwissADME | accessed [DATE] | Web tool, no version number; record the date |
-| Open Babel | | If used for file conversion |
+| R | 4.5.1 | Structure and property retrieval |
+| AutoDock Vina (Python bindings) | 1.2.7 | Docking and scoring |
+| Open Babel | 3.1.0 | PDB/SDF to PDBQT conversion, protonation |
+| RDKit | 2026.09.2 | Installed as a meeko dependency; not used directly |
+| Python | 3.10.12 | Preparation, docking driver, figures |
 
 ## Receptor preparation
 
-- Structure: 6LU7, downloaded from RCSB PDB on [DATE]
-- Chain retained: [A]
-- Waters removed: [yes/no]
-- Co-crystallised ligand N3 removed: [yes/no]
-- Hetero atoms removed: [list]
-- Polar hydrogens added: [yes/no]
-- Charges: [Gasteiger / Kollman]
-- Saved as: `data/receptor/6LU7_prepared.pdbqt`
+- Structure 6LU7 downloaded from `files.rcsb.org` on 16 December 2026
+- Chain A protein `ATOM` records retained: 2,367 atoms
+- Removed: 84 water molecules, the N3 inhibitor (chain C), 21 other heteroatoms
+- Polar hydrogens added with Open Babel `AddPolarHydrogens()`
+- Written as rigid PDBQT, `ROOT`/`BRANCH` records stripped: 2,891 atoms
+- Output: `results/docking/receptor.pdbqt`
 
 ## Grid box
 
-Centred on the N3 binding site so the search space covers the catalytic dyad
-(His41, Cys145).
+Centred on the centroid of the co-crystallised N3 inhibitor (chain C `HETATM`
+records, 29 atoms).
 
 | Parameter | Value |
 | --- | --- |
-| Centre x, y, z | |
-| Size x, y, z (Å) | |
-| Spacing (Å) | |
-| Exhaustiveness | |
-| Number of modes | |
-| Energy range | |
+| Centre x, y, z | −10.000, 13.090, 67.800 |
+| Size x, y, z | 26 × 26 × 26 Å |
+| Exhaustiveness | 8 (2 for the N3 redock) |
+| Poses per ligand | 9 |
+| Seed | 42 |
+| CPUs | 2 |
+
+**Box validation.** His41 NE2 lies 7.0 Å from the centre and Cys145 SG 6.2 Å;
+both inside the 26 Å cube. A box that excluded the catalytic dyad would be
+searching the wrong region.
 
 ## Ligand preparation
 
-- Source: PubChem, downloaded [DATE]
-- Format: SDF, converted to PDBQT via [tool]
-- Energy minimisation: [method, force field] or none
-- Rotatable bonds: left flexible / restricted
+- 18 compounds resolved by name through PubChem PUG-REST
+- Descriptors taken directly from PubChem: molecular weight, XLogP, hydrogen
+  bond donors and acceptors, TPSA, rotatable bonds, heavy atom count
+- 3D conformers requested with `record_type=3d`; 14 of 18 available
+- Hydrogens added at pH 7.4 with Open Babel, converted to PDBQT
+- No energy minimisation beyond the PubChem conformer
 
-## Drug-likeness filtering
+## Lipinski filtering
 
-SwissADME, with these properties recorded per compound: molecular weight, LogP
-(consensus), hydrogen bond donors, hydrogen bond acceptors, TPSA, rotatable
-bonds, Lipinski violations, predicted GI absorption, BBB permeation, CYP
-inhibition.
-
-Filter applied: [e.g. Lipinski violations <= 1]
-Compounds excluded by the filter: [n, and which]
+Violations counted against MW > 500, XLogP > 5, HBD > 5, HBA > 10. Compounds
+with ≤ 1 violation marked as passing. The filter was recorded but **not** used
+to exclude compounds from docking: all 14 with 3D structures were docked, so
+the relationship between drug-likeness and score could be examined.
 
 ## Protocol validation
 
-Redocking of the co-crystallised N3 ligand:
+Chain C (both `ATOM` and `HETATM` records, 49 heavy atoms) was extracted as the
+N3 ligand, converted to PDBQT and redocked into the same box.
 
-- Performed: [yes/no]
-- RMSD to crystal pose: [__] Å
-- Acceptance criterion: < 2.0 Å
+- Best pose: −7.05 kcal/mol
+- RMSD to crystal coordinates: 7.12 Å
+- Criterion: < 2.0 Å — **not met**
 
-If not performed, state that plainly in the report's limitations. A docking
-protocol that has not been shown to reproduce a known pose cannot be relied on
-for the poses it predicts.
+RMSD was computed index-wise between heavy atoms, without symmetry correction
+or graph matching, so it is an upper bound. See the README for why a covalent
+inhibitor is not expected to redock well under a non-covalent scoring function.
 
-## Scoring and selection
+## What was not done
 
-- Primary metric: AutoDock Vina binding affinity (kcal/mol), most negative first
-- Pose selection: lowest-energy mode, with ligand RMSD to the best mode checked
-- Contact residues identified in Discovery Studio, with interaction type
-  (hydrogen bond, hydrophobic, pi-stacking) recorded per contact
-
-## Reproducing the run
-
-1. Download 6LU7 from RCSB and prepare as above
-2. Download the ligands by CID from `results/screening_summary.csv`
-3. Filter in SwissADME
-4. Load receptor and ligands into PyRx, set the grid box as above, run Vina
-5. Vina logs land in `results/docking/`, one per ligand
-6. Inspect top poses in Discovery Studio and export the figures
+- Covalent docking
+- Molecular dynamics refinement of any pose
+- Conformer ensemble generation
+- Ligand efficiency normalisation
+- Interaction fingerprinting or per-residue contact analysis

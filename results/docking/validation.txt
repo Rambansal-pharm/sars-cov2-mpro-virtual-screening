@@ -1,0 +1,3 @@
+best_rmsd 7.119
+best_affinity -7.054
+n_xtal_atoms 49
