@@ -9,6 +9,8 @@ virtual internship (Learn to Upgrade, October 2025). Re-run and documented here
 in December 2026 so the workflow is reproducible and the outputs are checkable.
 It is a training exercise, documented properly, not independent research.
 
+**Attribution.** The project structure and the initial analysis code were drafted with AI assistance. The data collection, cleaning decisions, analysis, interpretation and written report are my own.
+
 ---
 
 ## Question
