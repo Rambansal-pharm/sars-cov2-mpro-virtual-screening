@@ -1,0 +1,7 @@
+# Large intermediate docking files
+*.dlg
+*.glg
+
+# OS
+.DS_Store
+Thumbs.db
