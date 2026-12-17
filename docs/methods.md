@@ -68,6 +68,19 @@ RMSD was computed index-wise between heavy atoms, without symmetry correction
 or graph matching, so it is an upper bound. See the README for why a covalent
 inhibitor is not expected to redock well under a non-covalent scoring function.
 
+## Contact analysis
+
+For each ligand's best-scoring pose, every receptor residue with a heavy atom
+within 4.0 Å of a ligand heavy atom is recorded. Contacts are classified as
+polar (N or O to N or O within 3.5 Å) or hydrophobic (C to C within 4.0 Å).
+
+This is a distance criterion only. Hydrogen-bond assignment proper requires
+hydrogen positions and donor–H–acceptor angles; neither is used, so the polar
+counts are possible hydrogen bonds and should be read as an upper bound.
+
+Output: `results/interactions.csv`, one row per compound, with the full list of
+contacted residues ordered by closest approach.
+
 ## What was not done
 
 - Covalent docking

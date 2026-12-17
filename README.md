@@ -113,6 +113,38 @@ unvalidated. The *ranking* keeps some support from the positive and negative
 controls behaving correctly, but the honest reading is that this is a screening
 exercise whose geometry has not been independently confirmed.
 
+## Where the compounds bind
+
+Docking scores say how well a pose scores. They do not say whether it is in the
+right place. `python/03_interactions.py` records every receptor residue with a
+heavy atom within 4 Å of each best pose.
+
+![Active-site contact map](results/figures/fig3_contact_map.png)
+
+| | |
+| --- | --- |
+| Contact at least one catalytic residue | **14 / 14** |
+| Contact both His41 and Cys145 | **9 / 14** |
+| Most contacted residue | Cys145, in 13 of 14 |
+
+The residues recurring across the set — Cys145, Glu166, Leu141, Met165,
+Gln189, Asn142, His163, Gly143, His41, Ser144 — are the canonical S1 and S2
+subsite residues of M<sup>pro</sup>. The search converged on the real active
+site rather than on an arbitrary surface pocket, and that is arguably stronger
+evidence that the box and protocol are sound than the redock provided.
+
+Two details worth reading from the table in `results/interactions.csv`:
+
+- **Chloroquine and disulfiram make zero polar contacts.** Both score poorly,
+  and both sit in the pocket on hydrophobic contact alone.
+- **Favipiravir makes only 7 contacts**, the fewest in the set, which is what
+  a 157 Da fragment in a large peptidomimetic pocket should look like.
+
+Contact classification here is by distance only. A polar contact is an N or O
+within 3.5 Å of another N or O; real hydrogen-bond assignment needs hydrogen
+positions and donor–acceptor geometry, neither of which is used. These are
+possible hydrogen bonds, not hydrogen bonds.
+
 ## The score tracks molecular size
 
 ![Affinity against molecular weight](results/figures/fig2_affinity_vs_mw.png)
@@ -131,6 +163,7 @@ Rscript R/01_fetch_structures.R   # RCSB and PubChem download, Lipinski filter
 pip install vina openbabel-wheel  # docking engine and format conversion
 python python/01_prepare.py       # receptor and ligand PDBQT, box definition
 python python/02_dock.py 600      # docking, resumable
+python python/03_interactions.py  # per-residue contact analysis
 python python/04_redock_validation.py
 ```
 
@@ -147,6 +180,7 @@ yet done within its time budget, so it can run in short slices.
   real M<sup>pro</sup> inhibitors use.
 - **Score correlates with ligand size** (r = −0.60 here).
 - **No molecular dynamics**, so pose stability is unassessed.
+- **Contacts are classified by distance only**, without hydrogen-bond geometry.
 - **No experimental validation**: no enzymatic assay, no IC<sub>50</sub>.
 - **Small, biased library**: 14 compounds from the repurposing literature, not
   a systematic screen.
