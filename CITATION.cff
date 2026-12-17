@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: Virtual screening against SARS-CoV-2 main protease (6LU7)
+message: If you use this code, please cite it as below.
+type: software
+authors:
+  - given-names: Ram
+    family-names: Bansal
+    email: rambansal725@gmail.com
+    affiliation: Coventry University
+repository-code: "https://github.com/Rambansal-pharm/sars-cov2-mpro-virtual-screening"
+abstract: >-
+  Structure-based virtual screening of antiviral and repurposing candidates
+  against the SARS-CoV-2 main protease, covering ligand retrieval, Lipinski
+  filtering, AutoDock Vina docking, per-residue contact analysis and a
+  protocol-validation redock of the co-crystallised inhibitor.
+keywords:
+  - virtual screening
+  - molecular docking
+  - SARS-CoV-2
+  - main protease
+  - AutoDock Vina
+license: MIT
+date-released: "2026-12-16"

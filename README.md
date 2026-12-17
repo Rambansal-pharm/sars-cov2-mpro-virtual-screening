@@ -2,11 +2,11 @@
 
 Structure-based virtual screening of 14 antiviral and repurposing candidates
 against the SARS-CoV-2 main protease (M<sup>pro</sup> / 3CL<sup>pro</sup>),
-covering ligand retrieval, drug-likeness filtering, molecular docking, a
-protocol-validation redock, and analysis of how far the score depends on
-ligand size.
+covering ligand retrieval, drug-likeness filtering, docking, a
+protocol-validation redock, and how far the score depends on ligand size.
 
-Run on 16 December 2026 and reproducible from the code here.
+Ram Bansal, December 2026. MSc Pharmacology and Drug Discovery, Coventry
+University. Run on 16 December 2026 and reproducible from the code here.
 
 ## What came out of it
 
@@ -14,10 +14,11 @@ Nirmatrelvir scored best at −8.58 kcal/mol. It is the only approved
 M<sup>pro</sup> inhibitor in the set and it went through the same pipeline as
 everything else, so it works as a positive control.
 
-The protocol validation did not pass. Redocking the co-crystallised N3
-inhibitor reproduced its crystal pose only to 7.12 Å RMSD, against a
-conventional threshold of 2 Å. The Validation section below covers why, and
-what it costs the results.
+The protocol validation did not pass, and I have left that in rather than
+quietly dropping it. Redocking the co-crystallised N3 inhibitor reproduced its
+crystal pose only to 7.12 Å RMSD, against a conventional 2 Å threshold. The
+Validation section explains why and what it costs the results, which is less
+than it first looks but not nothing.
 
 ![Predicted binding affinities](results/figures/fig1_binding_affinities.png)
 
@@ -94,8 +95,10 @@ about the compound.
 | Result | Does not pass |
 
 The main reason is the same one that sinks disulfiram. N3 bonds to Cys145
-through a Michael acceptor, and Vina docks non-covalently, so the crystal pose
-is not one its scoring function is built to find.
+through a Michael acceptor and Vina docks non-covalently, so the crystal pose
+is not one its scoring function is built to find. In hindsight I picked a
+validation ligand the method cannot reproduce by construction; a non-covalent
+reference inhibitor would have been the fairer test.
 
 Two smaller reasons compound it. The redock ran at exhaustiveness 2 instead of
 8, because N3 has 49 heavy atoms and a great deal of rotatable-bond
@@ -103,10 +106,12 @@ flexibility and the run overran the time available at the default setting. And
 the RMSD is computed index-wise, with no symmetry correction or atom matching,
 so it is an upper bound rather than an exact figure.
 
-What this costs the results: the protocol has not been shown to reproduce a
-known crystallographic pose, so the poses should be read as unvalidated. The
-ranking still has the positive and negative controls behind it, but this is a
-screening exercise whose geometry nobody has independently confirmed.
+So the protocol has not been shown to reproduce a known crystallographic pose,
+and the poses here should be read as unvalidated. The ranking still has the
+positive and negative controls behind it, and the contact analysis below is
+better evidence that the box is right. But nobody has independently confirmed
+the geometry, and I would not present these poses as more than a starting
+point.
 
 ## Where the compounds bind
 
