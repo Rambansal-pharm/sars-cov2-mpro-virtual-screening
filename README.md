@@ -1,5 +1,12 @@
 # Virtual screening against SARS-CoV-2 main protease (6LU7)
 
+**In one sentence:** this takes 14 existing drugs, and works out by simulation
+how well each one would fit into the pocket of the enzyme SARS-CoV-2 needs to
+copy itself.
+
+Fitting well in a simulation is not the same as working as a medicine, and the
+most useful result here is a check that failed. Full detail below.
+
 Structure-based virtual screening of 14 antiviral and repurposing candidates
 against the SARS-CoV-2 main protease (M<sup>pro</sup> / 3CL<sup>pro</sup>),
 covering ligand retrieval, drug-likeness filtering, docking, a
@@ -193,6 +200,12 @@ single PubChem conformer rather than a generated ensemble.
 | R | 4.5.1 |
 | RDKit | 2026.09.2 |
 | Python | 3.10.12 |
+
+## Research context
+
+How this sits against published work on the same target, and why fixing its
+limitations would not make it research:
+[docs/research-context.md](docs/research-context.md).
 
 ## Licence
 
